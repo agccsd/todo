@@ -1,0 +1,51 @@
+// Q.1 Create a basic react TODO List application:
+// a. Build a component for adding, displaying, and deleting tasks.
+// b. Use state to manage the list of tasks.
+// c. Add a form for users to input new tasks.
+// d. Display the list of tasks and provide a button to remove them.
+
+import React, { useState } from "react";
+
+function LoginForm() {
+  const [task, setTask] = useState("");
+  const [tasks, setTasks] = useState([]);
+
+  function addTask(e) {
+    e.preventDefault();
+    if (task === "") {
+      alert("Enter a task");
+    } else {
+      setTasks([...tasks, task]);
+      setTask("");
+    }
+  }
+
+  function deleteTask(index) {
+    setTasks(tasks.filter((_, i) => i !== index));
+  }
+
+  return (
+    <div>
+      <h2>TODO List</h2>
+      <form onSubmit={addTask}>
+        <input
+          type="text"
+          placeholder="Enter Task"
+          value={task}
+          onChange={(e) => setTask(e.target.value)}
+        />
+        <button type="submit">Add Task</button>
+      </form>
+      <ul>
+        {tasks.map((item, index) => (
+          <li key={index}>
+            {item}{" "}
+            <button onClick={() => deleteTask(index)}>Delete</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default LoginForm;
